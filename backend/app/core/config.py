@@ -9,6 +9,12 @@ class Settings(BaseSettings):
     app_host: str = "0.0.0.0"
     app_port: int = 8000
     database_url: str = "postgresql+psycopg://postgres:postgres@127.0.0.1:55432/agent_ecommercial"
+    llm_provider: str = "mock"
+    search_provider: str = "mock"
+    qwen_model: str = "qwen-plus"
+    dashscope_api_key: str | None = None
+    serpapi_engine: str = "google"
+    serpapi_api_key: str | None = None
 
     model_config = SettingsConfigDict(
         env_file=".env",

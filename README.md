@@ -11,6 +11,7 @@ The repository currently includes:
 - Phase 3 mock agent runtime: async mock research agent, ReAct runner, tool registry, harness, and trace logging
 - Phase 4 candidate workflow: real candidate persistence and APIs backed by a demo mock dataset
 - Phase 5 report workflow: real report persistence and APIs backed by a mock report agent
+- Phase 6 real provider skeleton: configurable `Qwen + SerpAPI` minimum path with mock fallback
 - Owner-facing implementation and learning documentation
 
 ## Project Structure
@@ -39,6 +40,17 @@ C:\Users\a1882\AppData\Roaming\Python\Python311\Scripts\uv.exe sync --extra dev
 C:\Users\a1882\AppData\Roaming\Python\Python311\Scripts\uv.exe run alembic upgrade head
 C:\Users\a1882\AppData\Roaming\Python\Python311\Scripts\uv.exe run uvicorn app.main:app --reload
 ```
+
+Optional real provider setup:
+
+1. Copy [backend/.env.example](/abs/path/d:/agent-ecommercial/backend/.env.example) to `backend/.env`
+2. Fill in:
+   - `LLM_PROVIDER=qwen`
+   - `SEARCH_PROVIDER=serpapi`
+   - `DASHSCOPE_API_KEY=...`
+   - `SERPAPI_API_KEY=...`
+
+If these values are not filled, the backend will continue to use the existing mock provider path.
 
 Health check:
 

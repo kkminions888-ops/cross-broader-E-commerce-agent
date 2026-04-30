@@ -3,14 +3,13 @@ from app.agent.state import AgentState
 from app.agent.trace import TraceLogger
 from app.models.enums import ResearchJobStatus
 from app.models.research_job import ResearchJob
-from app.providers.mock_provider import MockLLMActionDecider
 from app.tools.registry import ToolRegistry
 
 
 class ReActRunner:
     def __init__(
         self,
-        decider: MockLLMActionDecider,
+        decider: object,
         tool_registry: ToolRegistry,
         harness: AgentHarness,
         trace_logger: TraceLogger,

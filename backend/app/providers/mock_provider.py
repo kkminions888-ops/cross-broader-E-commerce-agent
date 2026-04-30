@@ -30,3 +30,15 @@ class MockLLMActionDecider:
             action="finish",
             stop=True,
         )
+
+
+class MockSearchProvider:
+    def search(self, queries: list[str]) -> list[dict[str, str]]:
+        return [
+            {
+                "title": f"Mock result for {query}",
+                "url": f"https://example.com/{index}",
+                "snippet": f"Snippet for {query}",
+            }
+            for index, query in enumerate(queries, start=1)
+        ]
