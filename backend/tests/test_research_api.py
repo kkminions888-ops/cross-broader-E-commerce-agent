@@ -1,3 +1,5 @@
+import time
+
 from fastapi.testclient import TestClient
 
 
@@ -26,17 +28,22 @@ def test_get_research_job_status_returns_trace_steps(client: TestClient) -> None
     )
     job_id = create_response.json()["job_id"]
 
-    response = client.get(f"/research/{job_id}/status")
+    payload = None
+    for _ in range(20):
+        response = client.get(f"/research/{job_id}/status")
+        payload = response.json()
+        if payload["status"] == "waiting_candidate_confirmation":
+            break
+        time.sleep(0.05)
 
     assert response.status_code == 200
-    payload = response.json()
+    assert payload is not None
     assert payload["job_id"] == job_id
-    assert payload["status"] == "created"
-    assert payload["trace_steps"] == [
-        {
-            "step_index": 0,
-            "action_name": "job_created",
-            "status": "completed",
-            "observation_summary": "Research job created and queued for future processing.",
-        }
+    assert payload["status"] == "waiting_candidate_confirmation"
+    assert len(payload["trace_steps"]) >= 4
+    assert [step["action_name"] for step in payload["trace_steps"]] == [
+        "job_created",
+        "build_search_queries",
+        "search_public_web",
+        "generate_candidate_table",
     ]

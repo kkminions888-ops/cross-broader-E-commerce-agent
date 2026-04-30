@@ -8,6 +8,7 @@ The repository currently includes:
 
 - Phase 1 foundation: FastAPI health endpoint and React landing page
 - Phase 2 backend skeleton: PostgreSQL, SQLAlchemy, Alembic, research job models, and research job API
+- Phase 3 mock agent runtime: async mock research agent, ReAct runner, tool registry, harness, and trace logging
 - Owner-facing implementation and learning documentation
 
 ## Project Structure
@@ -54,6 +55,8 @@ Query job status:
 ```powershell
 Invoke-RestMethod http://127.0.0.1:8000/research/<job_id>/status
 ```
+
+In Phase 3, the returned job starts as `created`, then the backend mock agent runs in the background and eventually moves the job to `waiting_candidate_confirmation`.
 
 ### Frontend
 
