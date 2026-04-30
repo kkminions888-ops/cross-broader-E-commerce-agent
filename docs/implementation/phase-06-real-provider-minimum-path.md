@@ -281,6 +281,8 @@
 
 - `e5939ac`
 - `feat: add phase 6 real provider skeleton`
+- `bc8fc1e`
+- `docs: record phase 6 implementation result`
 
 ### 6. 遗留问题
 
