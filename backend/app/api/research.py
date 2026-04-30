@@ -4,6 +4,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
 from app.db.session import get_db_session
+from app.schemas.product import CandidateBatchUpdate, CandidateListRead
 from app.schemas.research import ResearchJobCreate, ResearchJobCreated, ResearchJobStatusRead
 from app.services.research_service import ResearchService
 
@@ -33,3 +34,26 @@ def get_research_job_status(
     if job_status is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Research job not found.")
     return job_status
+
+
+@router.get("/{job_id}/candidates", response_model=CandidateListRead)
+def get_candidates(
+    job_id: str,
+    service: ResearchService = Depends(get_research_service),
+) -> CandidateListRead:
+    candidates = service.get_candidates(job_id)
+    if candidates is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Research job not found.")
+    return candidates
+
+
+@router.patch("/{job_id}/candidates", response_model=CandidateListRead)
+def update_candidates(
+    job_id: str,
+    payload: CandidateBatchUpdate,
+    service: ResearchService = Depends(get_research_service),
+) -> CandidateListRead:
+    candidates = service.update_candidates(job_id, payload)
+    if candidates is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Research job not found.")
+    return candidates

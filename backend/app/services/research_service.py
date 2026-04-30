@@ -7,8 +7,10 @@ from app.agent.research_agent import run_mock_research_agent_for_job
 from app.db.session import SessionLocal
 from app.models.agent_trace_step import AgentTraceStep
 from app.models.enums import ResearchJobStatus
+from app.models.product_snapshot import ProductSnapshot
 from app.models.research_job import ResearchJob
 from app.schemas.agent import AgentTraceStepRead
+from app.schemas.product import CandidateBatchUpdate, CandidateListRead, CandidateProductRead
 from app.schemas.research import ResearchJobCreate, ResearchJobCreated, ResearchJobStatusRead
 
 
@@ -69,6 +71,63 @@ class ResearchService:
             trace_steps=trace_steps,
         )
 
+    def get_candidates(self, job_id: str) -> CandidateListRead | None:
+        research_job = self.session.query(ResearchJob).filter(ResearchJob.id == job_id).one_or_none()
+        if research_job is None:
+            return None
+
+        candidates = (
+            self.session.query(ProductSnapshot)
+            .filter(ProductSnapshot.research_job_id == job_id)
+            .order_by(ProductSnapshot.created_at.asc())
+            .all()
+        )
+        return CandidateListRead(
+            job_id=job_id,
+            candidates=[
+                CandidateProductRead(
+                    id=item.id,
+                    platform=item.platform,
+                    url=item.url,
+                    title=item.title,
+                    price=item.price,
+                    currency=item.currency,
+                    rating=item.rating,
+                    review_count=item.review_count,
+                    image_url=item.image_url,
+                    description=item.description,
+                    included=item.included,
+                    user_note=item.user_note,
+                    manual_tags=self._parse_tags(item.manual_tags),
+                )
+                for item in candidates
+            ],
+        )
+
+    def update_candidates(self, job_id: str, payload: CandidateBatchUpdate) -> CandidateListRead | None:
+        research_job = self.session.query(ResearchJob).filter(ResearchJob.id == job_id).one_or_none()
+        if research_job is None:
+            return None
+
+        for update in payload.updates:
+            candidate = (
+                self.session.query(ProductSnapshot)
+                .filter(
+                    ProductSnapshot.research_job_id == job_id,
+                    ProductSnapshot.id == update.id,
+                )
+                .one()
+            )
+            if update.included is not None:
+                candidate.included = update.included
+            if update.user_note is not None:
+                candidate.user_note = update.user_note
+            if update.manual_tags is not None:
+                candidate.manual_tags = ",".join(update.manual_tags)
+
+        self.session.commit()
+        return self.get_candidates(job_id)
+
     def run_mock_research_agent(self, job_id: str) -> None:
         research_job = (
             self.session.query(ResearchJob)
@@ -89,3 +148,9 @@ class ResearchService:
             ResearchService(background_session, async_dispatcher=lambda _: None).run_mock_research_agent(job_id)
         finally:
             background_session.close()
+
+    @staticmethod
+    def _parse_tags(raw_tags: str | None) -> list[str]:
+        if not raw_tags:
+            return []
+        return [tag for tag in raw_tags.split(",") if tag]
