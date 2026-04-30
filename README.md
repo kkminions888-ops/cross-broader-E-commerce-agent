@@ -2,14 +2,12 @@
 
 This repository contains the phased MVP build for the cross-border fashion product research agent described in `architecture_dev_doc.pdf`.
 
-## Phase 1 Scope
+## Current Scope
 
-Phase 1 establishes the runnable project foundation:
+The repository currently includes:
 
-- FastAPI backend with a health endpoint
-- React + TypeScript + Vite frontend landing page
-- Environment variable template
-- Docker Compose development scaffold
+- Phase 1 foundation: FastAPI health endpoint and React landing page
+- Phase 2 backend skeleton: PostgreSQL, SQLAlchemy, Alembic, research job models, and research job API
 - Owner-facing implementation and learning documentation
 
 ## Project Structure
@@ -22,11 +20,20 @@ Phase 1 establishes the runnable project foundation:
 
 ## Local Run
 
+### Database
+
+```powershell
+docker compose up -d postgres --wait
+```
+
+The project PostgreSQL service is exposed on `127.0.0.1:55432`.
+
 ### Backend
 
 ```powershell
 cd backend
 C:\Users\a1882\AppData\Roaming\Python\Python311\Scripts\uv.exe sync --extra dev
+C:\Users\a1882\AppData\Roaming\Python\Python311\Scripts\uv.exe run alembic upgrade head
 C:\Users\a1882\AppData\Roaming\Python\Python311\Scripts\uv.exe run uvicorn app.main:app --reload
 ```
 
@@ -34,6 +41,18 @@ Health check:
 
 ```powershell
 Invoke-WebRequest http://127.0.0.1:8000/health
+```
+
+Create a research job:
+
+```powershell
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/research/start -ContentType "application/json" -Body '{"user_query":"toddler boys pants","target_market":"US"}'
+```
+
+Query job status:
+
+```powershell
+Invoke-RestMethod http://127.0.0.1:8000/research/<job_id>/status
 ```
 
 ### Frontend
@@ -54,7 +73,7 @@ Open:
 
 ```powershell
 cd backend
-C:\Users\a1882\AppData\Roaming\Python\Python311\Scripts\uv.exe run pytest
+d:\agent-ecommercial\backend\.venv\Scripts\python.exe -m pytest
 ```
 
 ### Frontend build verification
