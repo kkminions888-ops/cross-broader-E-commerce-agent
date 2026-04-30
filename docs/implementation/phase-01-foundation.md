@@ -302,9 +302,11 @@
 
 ### 5. commit hash 和 commit message
 
-- `TODO`
+- `f9c82a8`
+- `feat: scaffold phase 1 project foundation`
 
 ### 6. 遗留问题
 
 - 当前机器的 `git` 存在 `safe.directory` 限制，提交前需要处理。
 - 当前 PowerShell 会话没有自动刷新 `Node.js` PATH，因此运行前端命令时使用了显式路径。
+- 根目录下的 `architecture_dev_doc.pdf` 和 `prepared/` 文档资料目前保留在工作区，但未纳入本次工程提交。
