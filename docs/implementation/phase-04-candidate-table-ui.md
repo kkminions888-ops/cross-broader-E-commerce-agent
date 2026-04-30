@@ -371,7 +371,8 @@
 
 ### 5. commit hash 和 commit message
 
-- `TODO`
+- `b342606`
+- `feat: add phase 4 candidate review workflow`
 
 ### 6. 遗留问题
 
