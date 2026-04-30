@@ -5,6 +5,7 @@ from sqlalchemy.orm import Session
 
 from app.db.session import get_db_session
 from app.schemas.product import CandidateBatchUpdate, CandidateListRead
+from app.schemas.report import ResearchReportRead
 from app.schemas.research import ResearchJobCreate, ResearchJobCreated, ResearchJobStatusRead
 from app.services.research_service import ResearchService
 
@@ -57,3 +58,29 @@ def update_candidates(
     if candidates is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Research job not found.")
     return candidates
+
+
+@router.post("/{job_id}/report", response_model=ResearchReportRead, status_code=status.HTTP_201_CREATED)
+def generate_report(
+    job_id: str,
+    service: ResearchService = Depends(get_research_service),
+) -> ResearchReportRead:
+    try:
+        report = service.generate_report(job_id)
+    except ValueError as error:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(error)) from error
+
+    if report is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Research job not found.")
+    return report
+
+
+@router.get("/{job_id}/report", response_model=ResearchReportRead)
+def get_report(
+    job_id: str,
+    service: ResearchService = Depends(get_research_service),
+) -> ResearchReportRead:
+    report = service.get_report(job_id)
+    if report is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Research report not found.")
+    return report

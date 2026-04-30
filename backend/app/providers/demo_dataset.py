@@ -16,6 +16,13 @@ class DemoCandidate:
     included: bool = True
 
 
+@dataclass(frozen=True)
+class DemoReportBlueprint:
+    summary_points: list[str]
+    risk_flags: list[str]
+    owner_signals: list[str]
+
+
 DEMO_DATASETS: dict[str, list[DemoCandidate]] = {
     "toddler boys pants": [
         DemoCandidate(
@@ -95,7 +102,39 @@ DEMO_DATASETS: dict[str, list[DemoCandidate]] = {
     ],
 }
 
+DEMO_REPORT_BLUEPRINTS: dict[str, DemoReportBlueprint] = {
+    "toddler boys pants": DemoReportBlueprint(
+        summary_points=[
+            "Demand leans toward comfort-led basics with durable materials and easy sizing.",
+            "Elastic waist and fleece or knit fabric appear repeatedly across retained candidates.",
+        ],
+        risk_flags=[
+            "Price competition is tight in toddler basics, so differentiation needs fabric or bundle strategy.",
+        ],
+        owner_signals=[
+            "No manual notes were added yet, so this draft leans on the demo dataset only.",
+        ],
+    ),
+    "girls summer dress": DemoReportBlueprint(
+        summary_points=[
+            "The strongest retained direction combines floral styling with lightweight seasonal fabric.",
+            "Ruffle sleeves, smocking, and bright prints show up as repeatable merchandising hooks.",
+        ],
+        risk_flags=[
+            "Trend-heavy summer prints can age quickly, so replenishment windows should stay short.",
+        ],
+        owner_signals=[
+            "Owner signals were not added, so this draft uses the default demo interpretation.",
+        ],
+    ),
+}
+
 
 def get_demo_candidates(user_query: str) -> list[DemoCandidate]:
     normalized_query = user_query.strip().lower()
     return DEMO_DATASETS.get(normalized_query) or DEMO_DATASETS["toddler boys pants"]
+
+
+def get_demo_report_blueprint(user_query: str) -> DemoReportBlueprint:
+    normalized_query = user_query.strip().lower()
+    return DEMO_REPORT_BLUEPRINTS.get(normalized_query) or DEMO_REPORT_BLUEPRINTS["toddler boys pants"]

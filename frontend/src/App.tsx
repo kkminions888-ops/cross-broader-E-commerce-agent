@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 
 import { CandidatesPage } from "./pages/CandidatesPage";
+import { ReportPage } from "./pages/ReportPage";
 
 
 function App() {
@@ -8,6 +9,7 @@ function App() {
     <Routes>
       <Route path="/" element={<Navigate to="/candidates" replace />} />
       <Route path="/candidates" element={<CandidatesPage />} />
+      <Route path="/report/:jobId" element={<ReportPage />} />
     </Routes>
   );
 }

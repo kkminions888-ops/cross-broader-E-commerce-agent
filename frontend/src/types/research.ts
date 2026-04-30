@@ -38,3 +38,23 @@ export type CandidateUpdate = {
   user_note?: string;
   manual_tags?: string[];
 };
+
+export type ReportHeroProduct = {
+  id: string;
+  title: string;
+  platform: string;
+  price: number | null;
+  currency: string | null;
+  note: string | null;
+};
+
+export type ResearchReportResponse = {
+  job_id: string;
+  query: string;
+  report_status: string;
+  confirmed_candidate_count: number;
+  summary_points: string[];
+  risk_flags: string[];
+  owner_signals: string[];
+  hero_products: ReportHeroProduct[];
+};

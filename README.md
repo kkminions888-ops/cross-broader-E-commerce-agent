@@ -10,6 +10,7 @@ The repository currently includes:
 - Phase 2 backend skeleton: PostgreSQL, SQLAlchemy, Alembic, research job models, and research job API
 - Phase 3 mock agent runtime: async mock research agent, ReAct runner, tool registry, harness, and trace logging
 - Phase 4 candidate workflow: real candidate persistence and APIs backed by a demo mock dataset
+- Phase 5 report workflow: real report persistence and APIs backed by a mock report agent
 - Owner-facing implementation and learning documentation
 
 ## Project Structure
@@ -71,6 +72,18 @@ Update candidates:
 Invoke-RestMethod -Method Patch -Uri http://127.0.0.1:8000/research/<job_id>/candidates -ContentType "application/json" -Body '{"updates":[{"id":"<candidate_id>","included":false,"user_note":"owner-verified","manual_tags":["phase4","keep-eye-on"]}]}'
 ```
 
+Generate a report draft:
+
+```powershell
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/research/<job_id>/report
+```
+
+Load the report draft:
+
+```powershell
+Invoke-RestMethod http://127.0.0.1:8000/research/<job_id>/report
+```
+
 ### Frontend
 
 ```powershell
@@ -82,6 +95,7 @@ npm run dev
 Open:
 
 - `http://127.0.0.1:5173/candidates`
+- `http://127.0.0.1:5173/report/<job_id>`
 
 ## Tests
 

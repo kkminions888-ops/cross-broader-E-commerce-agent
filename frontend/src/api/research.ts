@@ -1,5 +1,6 @@
 import type {
   CandidateListResponse,
+  ResearchReportResponse,
   CandidateUpdate,
   ResearchJobStatusResponse,
 } from "../types/research";
@@ -54,6 +55,24 @@ export async function patchCandidates(
   });
   if (!response.ok) {
     throw new Error("Failed to update candidates.");
+  }
+  return response.json();
+}
+
+export async function generateReport(jobId: string): Promise<ResearchReportResponse> {
+  const response = await fetch(`${API_BASE_URL}/research/${jobId}/report`, {
+    method: "POST",
+  });
+  if (!response.ok) {
+    throw new Error("Failed to generate research report.");
+  }
+  return response.json();
+}
+
+export async function getReport(jobId: string): Promise<ResearchReportResponse> {
+  const response = await fetch(`${API_BASE_URL}/research/${jobId}/report`);
+  if (!response.ok) {
+    throw new Error("Failed to fetch research report.");
   }
   return response.json();
 }

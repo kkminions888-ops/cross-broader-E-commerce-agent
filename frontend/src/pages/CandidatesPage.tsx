@@ -1,15 +1,18 @@
 import { FormEvent, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
-import { startResearchJob } from "../api/research";
+import { generateReport, startResearchJob } from "../api/research";
 import { CandidateTable } from "../components/CandidateTable";
 import { useCandidates } from "../hooks/useCandidates";
 import { useResearchJob } from "../hooks/useResearchJob";
 
 export function CandidatesPage() {
+  const navigate = useNavigate();
   const [query, setQuery] = useState("toddler boys pants");
   const [jobId, setJobId] = useState<string | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isGeneratingReport, setIsGeneratingReport] = useState(false);
 
   const { data: jobStatus, isLoading: statusLoading, error: statusError } = useResearchJob(jobId);
   const candidatesReady = jobStatus?.status === "waiting_candidate_confirmation";
@@ -35,6 +38,21 @@ export function CandidatesPage() {
       setSubmitError(error instanceof Error ? error.message : "Failed to start research job.");
     } finally {
       setIsSubmitting(false);
+    }
+  };
+
+  const handleGenerateReport = async () => {
+    if (!jobId) {
+      return;
+    }
+    setIsGeneratingReport(true);
+    try {
+      await generateReport(jobId);
+      navigate(`/report/${jobId}`);
+    } catch (error) {
+      setSubmitError(error instanceof Error ? error.message : "Failed to generate report.");
+    } finally {
+      setIsGeneratingReport(false);
     }
   };
 
@@ -98,11 +116,18 @@ export function CandidatesPage() {
         {candidatesLoading ? <p>Loading candidates...</p> : null}
         {candidatesError ? <p className="error-text">{candidatesError}</p> : null}
         {candidatesData?.candidates ? (
-          <CandidateTable
-            candidates={candidatesData.candidates}
-            isSaving={isSaving}
-            onSave={saveCandidate}
-          />
+          <>
+            <div className="report-cta">
+              <button type="button" onClick={handleGenerateReport} disabled={isGeneratingReport}>
+                {isGeneratingReport ? "Generating report..." : "Generate report draft"}
+              </button>
+            </div>
+            <CandidateTable
+              candidates={candidatesData.candidates}
+              isSaving={isSaving}
+              onSave={saveCandidate}
+            />
+          </>
         ) : null}
       </section>
     </main>

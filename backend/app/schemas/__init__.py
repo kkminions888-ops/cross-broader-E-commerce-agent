@@ -11,3 +11,6 @@ __all__ = [
     "ResearchJobCreated",
     "ResearchJobStatusRead",
 ]
+from app.schemas.report import ResearchReportRead
+
+__all__ = ["ResearchReportRead"]
