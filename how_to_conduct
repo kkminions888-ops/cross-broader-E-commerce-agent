@@ -1,0 +1,47 @@
+# How To Conduct
+
+## 1. 启动数据库
+
+```powershell
+cd d:\agent-ecommercial
+docker compose up -d postgres --wait
+```
+
+## 2. 启动后端
+
+```powershell
+cd d:\agent-ecommercial\backend
+C:\Users\a1882\AppData\Roaming\Python\Python311\Scripts\uv.exe run alembic upgrade head
+C:\Users\a1882\AppData\Roaming\Python\Python311\Scripts\uv.exe run uvicorn app.main:app --reload --port 8010
+```
+
+后端健康检查：
+
+```text
+http://127.0.0.1:8010/health
+```
+
+## 3. 启动前端
+
+```powershell
+cd d:\agent-ecommercial\frontend
+npm run dev
+```
+
+前端页面：
+
+```text
+http://127.0.0.1:5173/candidates
+```
+
+## 4. 推荐启动顺序
+
+1. 先启动数据库
+2. 再启动后端
+3. 最后启动前端
+
+## 5. 当前端口
+
+- 数据库：`127.0.0.1:55432`
+- 后端：`127.0.0.1:8010`
+- 前端：`127.0.0.1:5173`
