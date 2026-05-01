@@ -38,7 +38,7 @@ The project PostgreSQL service is exposed on `127.0.0.1:55432`.
 cd backend
 C:\Users\a1882\AppData\Roaming\Python\Python311\Scripts\uv.exe sync --extra dev
 C:\Users\a1882\AppData\Roaming\Python\Python311\Scripts\uv.exe run alembic upgrade head
-C:\Users\a1882\AppData\Roaming\Python\Python311\Scripts\uv.exe run uvicorn app.main:app --reload
+C:\Users\a1882\AppData\Roaming\Python\Python311\Scripts\uv.exe run uvicorn app.main:app --reload --port 8010
 ```
 
 Optional real provider setup:
@@ -55,19 +55,19 @@ If these values are not filled, the backend will continue to use the existing mo
 Health check:
 
 ```powershell
-Invoke-WebRequest http://127.0.0.1:8000/health
+Invoke-WebRequest http://127.0.0.1:8010/health
 ```
 
 Create a research job:
 
 ```powershell
-Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/research/start -ContentType "application/json" -Body '{"user_query":"toddler boys pants","target_market":"US"}'
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8010/research/start -ContentType "application/json" -Body '{"user_query":"toddler boys pants","target_market":"US"}'
 ```
 
 Query job status:
 
 ```powershell
-Invoke-RestMethod http://127.0.0.1:8000/research/<job_id>/status
+Invoke-RestMethod http://127.0.0.1:8010/research/<job_id>/status
 ```
 
 In Phase 3, the returned job starts as `created`, then the backend mock agent runs in the background and eventually moves the job to `waiting_candidate_confirmation`.
@@ -75,25 +75,25 @@ In Phase 3, the returned job starts as `created`, then the backend mock agent ru
 Load candidates:
 
 ```powershell
-Invoke-RestMethod http://127.0.0.1:8000/research/<job_id>/candidates
+Invoke-RestMethod http://127.0.0.1:8010/research/<job_id>/candidates
 ```
 
 Update candidates:
 
 ```powershell
-Invoke-RestMethod -Method Patch -Uri http://127.0.0.1:8000/research/<job_id>/candidates -ContentType "application/json" -Body '{"updates":[{"id":"<candidate_id>","included":false,"user_note":"owner-verified","manual_tags":["phase4","keep-eye-on"]}]}'
+Invoke-RestMethod -Method Patch -Uri http://127.0.0.1:8010/research/<job_id>/candidates -ContentType "application/json" -Body '{"updates":[{"id":"<candidate_id>","included":false,"user_note":"owner-verified","manual_tags":["phase4","keep-eye-on"]}]}'
 ```
 
 Generate a report draft:
 
 ```powershell
-Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/research/<job_id>/report
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8010/research/<job_id>/report
 ```
 
 Load the report draft:
 
 ```powershell
-Invoke-RestMethod http://127.0.0.1:8000/research/<job_id>/report
+Invoke-RestMethod http://127.0.0.1:8010/research/<job_id>/report
 ```
 
 ### Frontend

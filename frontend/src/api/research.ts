@@ -5,7 +5,7 @@ import type {
   ResearchJobStatusResponse,
 } from "../types/research";
 
-const API_BASE_URL = "http://127.0.0.1:8000";
+const API_BASE_URL = "http://127.0.0.1:8010";
 
 export async function startResearchJob(input: {
   user_query: string;

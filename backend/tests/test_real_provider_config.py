@@ -23,8 +23,8 @@ def test_settings_load_real_provider_env(monkeypatch) -> None:
 
 
 def test_build_research_runtime_falls_back_to_mock_without_real_keys(monkeypatch) -> None:
-    monkeypatch.delenv("DASHSCOPE_API_KEY", raising=False)
-    monkeypatch.delenv("SERPAPI_API_KEY", raising=False)
+    monkeypatch.setenv("DASHSCOPE_API_KEY", "")
+    monkeypatch.setenv("SERPAPI_API_KEY", "")
     monkeypatch.setenv("LLM_PROVIDER", "qwen")
     monkeypatch.setenv("SEARCH_PROVIDER", "serpapi")
     get_settings.cache_clear()

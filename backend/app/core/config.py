@@ -7,7 +7,7 @@ class Settings(BaseSettings):
     app_name: str = "Cross-Border Fashion Research Agent"
     app_env: str = "development"
     app_host: str = "0.0.0.0"
-    app_port: int = 8000
+    app_port: int = 8010
     database_url: str = "postgresql+psycopg://postgres:postgres@127.0.0.1:55432/agent_ecommercial"
     llm_provider: str = "mock"
     search_provider: str = "mock"
